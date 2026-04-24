@@ -1,0 +1,149 @@
+<html>
+
+<head>
+
+<style>
+
+*{
+	margin:0;
+	padding:0;
+	box-sizing:border-box;
+}
+
+/*flex point*/
+#wrapper,#animation-wrapper{
+	display:flex;
+	justify-content:center;
+	align-items:center;
+}
+
+/*absolute point*/
+.circle{
+	position:absolute;
+}
+
+/*relative point*/
+#animation-wrapper{
+	position:relative;
+}
+
+/*3d transform*/
+#animation-wrapper,.circle{
+	transform-style:preserve-3d;
+}
+
+body{
+	background:black;
+	width:100vw;
+	overflow:hidden;
+	height:100dvh;
+}
+
+#wrapper{
+	width:100vw;
+	height:100dvh;
+	background:black;
+}
+
+#animation-wrapper{ 
+	width:30vw;
+	height:30vw;
+	animation:rotate 8s linear infinite;
+	/*perspective:5vw;*/
+}
+
+.circle{
+	width:100%;
+	height:100%;
+	border-radius:50%;
+	background-image:radial-gradient(#f1f169 4%, #ffff96 5%, transparent 7%);
+}
+
+.circle:nth-child(odd){
+	border:1.2vw dotted #c0c0c0;
+}
+
+.circle:nth-child(even){
+	border:1vw dashed #ffc125;
+}
+
+/*animations*/
+@keyframes rotate{
+0%{transform:rotateX(0deg) rotateY(0deg) scale(1);}
+50%{transform:rotateX(180deg) rotateY(360deg) scale(1);}
+100%{transform:rotateX(360deg) rotateY(720deg) scale(1);}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="wrapper">
+
+<div id="animation-wrapper" onmouseover="pauseAnimaton()" onmouseleave="playAnimaton()">
+
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+
+</div>
+
+</div>
+
+<script>
+
+var circle = document.getElementsByClassName("circle");
+var animationWrapper = document.getElementById("animation-wrapper");
+
+for(i=0;i<10;i++){
+circle[i].style.transform="rotateX("+(i*36)+"deg)";
+circle[i+10].style.transform="rotateY("+(i*36)+"deg)";
+circle[i+20].style.transform="rotateZ("+(i*36)+"deg) rotateX(90deg)";
+}
+
+function pauseAnimaton(){
+animationWrapper.style.animationPlayState = "paused";
+}
+
+function playAnimaton(){
+animationWrapper.style.animationPlayState = "running";
+}
+
+window.onload=alert("toggle animation by mouse hover")
+
+</script>
+
+</body>
+
+</html>
